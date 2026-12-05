@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Seyahat Kasa">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>Seyahat Harcama Takip</title>
+<style>
+:root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#020617;color:#f8fafc}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#020617}button,input{font:inherit}button{border:0;cursor:pointer;color:inherit}.app{width:min(100%,680px);min-height:100vh;margin:auto;padding:12px 14px 24px;display:flex;flex-direction:column;gap:12px}header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0 12px;border-bottom:1px solid #1e293b}h1{font-size:17px;margin:0}.sub{font-size:11px;color:#34d399;margin-top:4px}.tabs{display:flex;gap:4px;padding:4px;background:#1e293b;border-radius:12px}.tab{padding:9px 11px;border-radius:9px;background:transparent;color:#94a3b8;font-size:12px;font-weight:700}.tab.active{background:#10b981;color:#fff}.card{background:#0f172a;border:1px solid #1e293b;border-radius:18px;padding:14px}.amount{text-align:right;font-size:48px;font-weight:800;padding:14px 4px;color:#fff;min-height:80px}.amount small{font-size:25px;color:#34d399}.modebar{display:flex;gap:8px;flex-wrap:wrap}.mode{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:9px 11px;font-size:12px;color:#cbd5e1}.mode.active{border-color:#34d399;background:#064e3b;color:#fff}.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:1}.key{min-height:58px;border-radius:15px;background:#1e293b;border:1px solid #334155;font-size:25px;font-weight:700}.key:active,.action:active,.mode:active{transform:scale(.96)}.actions{display:grid;grid-template-columns:1fr 3fr;gap:8px}.action{padding:15px;border-radius:14px;font-weight:800}.clear{background:#334155}.save{background:#059669}.hidden{display:none!important}.list-actions{display:flex;gap:8px;margin:10px 0}.list-actions button{flex:1;padding:12px;border-radius:12px;background:#059669;font-weight:700}.list-actions .danger{background:#4c0519;color:#fda4af}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{padding:10px;border-radius:13px;background:#0f172a;border:1px solid #1e293b}.stat span{display:block;color:#94a3b8;font-size:10px}.stat strong{display:block;margin-top:5px;font-size:14px}.table-wrap{overflow:auto;border:1px solid #1e293b;border-radius:14px}.empty{text-align:center;color:#94a3b8;padding:28px}.table{width:100%;min-width:560px;border-collapse:collapse;font-size:12px}.table th,.table td{text-align:left;padding:11px 9px;border-bottom:1px solid #1e293b;white-space:nowrap}.table th{color:#94a3b8;background:#1e293b}.delete{background:none;color:#fb7185;font-weight:800}.modal{position:fixed;inset:0;background:#000b;display:flex;align-items:flex-end;justify-content:center;padding:14px}.dialog{width:min(100%,520px);background:#0f172a;border:1px solid #334155;border-radius:20px;padding:18px}.dialog h2{font-size:18px;margin:0 0 12px}.dialog input{width:100%;padding:13px;border-radius:12px;border:1px solid #334155;background:#020617;color:#fff;outline:none}.dialog-actions{display:flex;gap:8px;margin-top:14px}.dialog-actions button{flex:1;padding:13px;border-radius:12px;background:#334155;font-weight:700}.dialog-actions .ok{background:#059669}.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#064e3b;border:1px solid #34d399;border-radius:12px;padding:12px 16px;max-width:90%;z-index:5}.note{font-size:11px;color:#94a3b8;text-align:center}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><h1>₺ Seyahat Kasa</h1><div class="sub">Yerel kayıt • Çevrimdışı</div></div><div class="tabs"><button class="tab active" id="entryTab">Harcama</button><button class="tab" id="listTab">Liste <span id="count">0</span></button></div></header>
+<section id="entryView">
+<div class="card"><div class="modebar"><button class="mode active" data-mode="auto">Otomatik</button><button class="mode" data-mode="personal">Özel</button><button class="mode" data-mode="two">2 Kişi Yemek</button><button class="mode" data-mode="company">Şirket Açıklama</button></div><div class="amount"><span id="amount">0</span> <small>₺</small></div></div>
+<div class="keys"><button class="key" data-digit="1">1</button><button class="key" data-digit="2">2</button><button class="key" data-digit="3">3</button><button class="key" data-digit="4">4</button><button class="key" data-digit="5">5</button><button class="key" data-digit="6">6</button><button class="key" data-digit="7">7</button><button class="key" data-digit="8">8</button><button class="key" data-digit="9">9</button><button class="key" data-digit="00">00</button><button class="key" data-digit="0">0</button><button class="key" id="back">⌫</button></div>
+<div class="actions"><button class="action clear" id="clear">Temizle</button><button class="action save" id="save">KAYDET</button></div>
+</section>
+<section id="listView" class="hidden"><div class="stats"><div class="stat"><span>Şirket</span><strong id="companyTotal">0 ₺</strong></div><div class="stat"><span>Özel</span><strong id="personalTotal">0 ₺</strong></div><div class="stat"><span>Toplam</span><strong id="grandTotal">0 ₺</strong></div></div><div class="list-actions"><button id="export">CSV İndir</button><button class="danger" id="deleteAll">Tümünü Sil</button></div><div id="empty" class="empty">Henüz kayıt yok.</div><div class="table-wrap"><table class="table"><thead><tr><th>Tarih</th><th>Tutar</th><th>Tür</th><th>Açıklama</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<div class="note">Kayıtlar yalnızca bu cihazın tarayıcısında tutulur.</div>
+</div>
+<div id="modal" class="modal hidden"><div class="dialog"><h2 id="modalTitle">Açıklama</h2><input id="reason" type="text" placeholder="Örn: Yakıt, kahve, otopark"><div class="dialog-actions"><button id="cancel">İptal</button><button class="ok" id="confirm">Kaydet</button></div></div></div>
+<div id="toast" class="toast hidden"></div>
+<script>
+(function(){
+'use strict';
+const KEY='seyahat_harcamalar_v2';let input='',mode='auto',pending=null,expenses=[];
+const $=id=>document.getElementById(id);const money=n=>Number(n).toLocaleString('tr-TR')+' ₺';
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'[]');expenses=Array.isArray(x)?x:[]}catch(e){expenses=[]}updateCount();}
+function saveData(){localStorage.setItem(KEY,JSON.stringify(expenses));updateCount();}
+function updateCount(){$('count').textContent=expenses.length;}
+function show(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2200)}
+function renderAmount(){$('amount').textContent=Number(input||0).toLocaleString('tr-TR');}
+function appendDigit(digit){if(input.length>=12)return;if(input==='0')input='';input+=digit;input=input.replace(/^0+(?=\d)/,'');renderAmount();}
+function backspace(){input=input.slice(0,-1);renderAmount();}
+function clearAmount(){input='';renderAmount();}
+function dateNow(){return new Date().toLocaleString('tr-TR',{dateStyle:'short',timeStyle:'short'});}
+function addExpense(type,category){const amount=Number(input);if(!amount)return;expenses.unshift({id:Date.now(),date:dateNow(),amount,type,category});saveData();clearAmount();mode='auto';document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b.dataset.mode==='auto'));show('Harcama kaydedildi');}
+function saveClick(){const amount=Number(input);if(!amount){show('Önce tutar girin');return}if(mode==='personal'||mode==='company'){pending=amount;$('modalTitle').textContent=mode==='personal'?'Özel harcama açıklaması':'Şirket harcaması açıklaması';$('reason').value='';$('modal').classList.remove('hidden');setTimeout(()=>$('reason').focus(),50);return}addExpense('Şirket',mode==='two'?'2 Kişi Yemek':amount<=1300?'Yemek':'Otel');}
+function confirmExpense(){const text=$('reason').value.trim()||'Diğer';addExpense(mode==='personal'?'Özel':'Şirket',text);$('modal').classList.add('hidden');pending=null;}
+function renderList(){let c=0,p=0;const rows=$('rows');rows.innerHTML='';$('empty').classList.toggle('hidden',expenses.length!==0);expenses.forEach(e=>{if(e.type==='Şirket')c+=e.amount;else p+=e.amount;const tr=document.createElement('tr');tr.innerHTML='<td>'+e.date+'</td><td>'+money(e.amount)+'</td><td>'+e.type+'</td><td>'+escapeHtml(e.category)+'</td><td><button class="delete" data-id="'+e.id+'">Sil</button></td>';rows.appendChild(tr)});$('companyTotal').textContent=money(c);$('personalTotal').textContent=money(p);$('grandTotal').textContent=money(c+p);}
+function escapeHtml(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+function exportCsv(){if(!expenses.length){show('İndirilecek kayıt yok');return}let csv='\\uFEFFTarih;Tutar;Tür;Açıklama\\n';expenses.forEach(e=>{csv+=e.date+';'+e.amount+';'+e.type+';"'+String(e.category).replace(/"/g,'""')+'"\\n'});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='seyahat-harcamalari.csv';a.click();URL.revokeObjectURL(a.href);}
+$('entryTab').onclick=()=>{ $('entryView').classList.remove('hidden');$('listView').classList.add('hidden');$('entryTab').classList.add('active');$('listTab').classList.remove('active');};
+$('listTab').onclick=()=>{renderList();$('entryView').classList.add('hidden');$('listView').classList.remove('hidden');$('listTab').classList.add('active');$('entryTab').classList.remove('active');};
+document.querySelectorAll('[data-digit]').forEach(b=>b.onclick=()=>appendDigit(b.dataset.digit));$('back').onclick=backspace;$('clear').onclick=clearAmount;$('save').onclick=saveClick;$('cancel').onclick=()=>{$('modal').classList.add('hidden');pending=null};$('confirm').onclick=confirmExpense;$('reason').onkeydown=e=>{if(e.key==='Enter')confirmExpense()};
+document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('active',x===b))});$('rows').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;expenses=expenses.filter(x=>String(x.id)!==b.dataset.id);saveData();renderList()};$('deleteAll').onclick=()=>{if(expenses.length&&confirm('Tüm kayıtlar silinsin mi?')){expenses=[];saveData();renderList()}};$('export').onclick=exportCsv;
+load();renderAmount();if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+})();
+</script>
+</body>
+</html>

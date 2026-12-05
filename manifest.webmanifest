@@ -1,0 +1,11 @@
+{
+  "name": "Seyahat Harcama Takip",
+  "short_name": "Seyahat Kasa",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#020617",
+  "theme_color": "#0f172a",
+  "lang": "tr-TR"
+}
